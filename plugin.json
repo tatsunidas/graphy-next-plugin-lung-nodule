@@ -1,0 +1,14 @@
+{
+  "id": "vis-lung-nodule",
+  "name": "CT 肺結節",
+  "version": "0.1.0",
+  "engines": { "graphy": ">0.4.0", "os": ["win32", "darwin", "linux"] },
+  "description": "Find lung nodule candidates in a CT series with TotalSegmentator (task lung_nodules, Apache-2.0 weights) on an external GPU such as Google Colab, split them into connected components and measure volume, CT value and 3D extents with GRAPHY-Next (H66, H33). Lists candidates by lobe, jumps to each one, saves DICOM SEG, SR and CSV. Research use only - not a diagnostic device.",
+  "author": "Visionary Imaging Services, Inc.",
+  "homepage": "https://github.com/tatsunidas/graphy-next-plugin-lung-nodule",
+  "license": "MIT",
+  "contributes": ["viewer2d.menu.analysis"],
+  "category": "ai",
+  "ui": "ui.js",
+  "permissions": ["remote-compute"]
+}
