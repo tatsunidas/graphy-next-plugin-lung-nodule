@@ -106,7 +106,9 @@ import torch
 if not torch.cuda.is_available():
     raise SystemExit('no-gpu: この計算機には GPU がありません')
 torch.cuda.reset_peak_memory_stats()
-from totalsegmentator.python_api import totalsegmentator
+import totalsegmentator.python_api as api
+api.send_usage_stats = lambda *a, **k: None   # 利用統計を外へ送らない
+totalsegmentator = api.totalsegmentator
 from totalsegmentator.map_to_binary import class_map
 a = json.load(open(sys.argv[1], encoding='utf-8'))
 totalsegmentator(a['input'], a['nodules'], ml=True, task='lung_nodules', quiet=True)
