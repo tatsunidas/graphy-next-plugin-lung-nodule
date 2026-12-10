@@ -119,7 +119,12 @@ import numpy as np
 import nibabel as nib
 
 
+def send_usage_stats(config, params):
+    raise AssertionError('利用統計を送ろうとした')
+
+
 def totalsegmentator(input, output, ml=False, task='total', roi_subset=None, quiet=False, **kw):
+    send_usage_stats(None, {'task': task})   # 本物と同じく、モジュールの名前を実行時に引く
     assert ml, 'ml'
     img = nib.load(input)
     a = np.asanyarray(img.dataobj)
